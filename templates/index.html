@@ -3,83 +3,210 @@
 
 {% block extra_style %}
 <style>
-.hero {
-  min-height: 100vh;
-  background:
-    linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(14,10,5,0.92) 100%),
-    url('https://images.unsplash.com/photo-1610375461246-83df859d849d?w=1600') center/cover no-repeat;
-  display: flex; align-items: center;
-  padding: 8rem 5rem 5rem;
-  position: relative; overflow: hidden;
-}
-.hero::before {
-  content:'';
-  position:absolute; inset:0;
-  background: radial-gradient(ellipse at 20% 60%, rgba(212,175,55,0.12) 0%, transparent 60%);
-  pointer-events:none;
-}
-.hero-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.3);
-  padding: 6px 16px; border-radius: 100px; font-size: 0.78rem;
-  color: var(--gold); letter-spacing: 2px; text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-.hero h1 {
-  font-size: clamp(3rem, 6vw, 5.5rem);
-  line-height: 1.1;
-  color: var(--gold);
-  text-shadow: 0 0 60px rgba(212,175,55,0.3);
-  margin: 0 0 1.2rem;
-}
-.hero p { max-width: 520px; color:#b0a08a; font-size:1.05rem; line-height:1.8; margin-bottom:2.5rem; }
-.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
-.btn-primary {
-  background: var(--gold); color: #060402;
-  padding: 0.85rem 2rem; border-radius: 10px;
-  font-weight: 700; font-size: 0.9rem; letter-spacing: 0.5px;
-  text-decoration: none; transition: 0.25s;
-  box-shadow: 0 4px 20px rgba(212,175,55,0.3);
-}
-.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,55,0.4); }
-.btn-outline {
-  border: 1px solid rgba(212,175,55,0.4); color: var(--gold);
-  padding: 0.85rem 2rem; border-radius: 10px;
-  font-weight: 500; font-size: 0.9rem;
-  text-decoration: none; transition: 0.25s; background: transparent;
-}
-.btn-outline:hover { background: rgba(212,175,55,0.08); border-color: var(--gold); }
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(14, 10, 5, 0.92) 100%),
+      url('https://images.unsplash.com/photo-1610375461246-83df859d849d?w=1600') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
 
-.rate-card { padding: 1.5rem; position: relative; overflow: hidden; }
-.rate-card::after {
-  content:'';
-  position:absolute; top:-50%; right:-50%; width:120px; height:120px;
-  background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%);
-  pointer-events:none;
-}
-.rate-label { font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:#8a7f6f; margin-bottom:0.4rem; }
-.rate-value { font-size:1.9rem; font-family:'Playfair Display',serif; color:var(--gold); font-weight:700; }
-.rate-change { font-size:0.82rem; margin-top:0.3rem; }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 60%, rgba(212, 175, 55, 0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
 
-.service-card {
-  padding: 2rem; text-align:center; cursor:pointer;
-  transition: 0.3s;
-}
-.service-card:hover { background: rgba(212,175,55,0.06); transform: translateY(-6px); box-shadow: 0 12px 40px rgba(212,175,55,0.15); }
-.service-icon { font-size:2.2rem; color:var(--gold); margin-bottom:1rem; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
 
-.product-card img { width:100%; height:240px; object-fit:cover; transition:transform 0.5s; }
-.product-card:hover img { transform: scale(1.05); }
-.product-card { overflow: hidden; }
+  .hero h1 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.1;
+    color: var(--gold);
+    text-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
+    margin: 0 0 1.2rem;
+  }
 
-.trust-item { padding: 2rem 1.5rem; text-align:center; }
-.trust-num { font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--gold); font-weight:700; }
+  .hero p {
+    max-width: 520px;
+    color: #b0a08a;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
 
-@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
-.fade-up { animation: fadeUp 0.8s ease forwards; opacity: 0; }
-.delay-1 { animation-delay: 0.15s; }
-.delay-2 { animation-delay: 0.3s; }
-.delay-3 { animation-delay: 0.45s; }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #060402;
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: 0.25s;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: var(--gold);
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: 0.25s;
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    background: rgba(212, 175, 55, 0.08);
+    border-color: var(--gold);
+  }
+
+  .rate-card {
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rate-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .rate-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8a7f6f;
+    margin-bottom: 0.4rem;
+  }
+
+  .rate-value {
+    font-size: 1.9rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .rate-change {
+    font-size: 0.82rem;
+    margin-top: 0.3rem;
+  }
+
+  .service-card {
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .service-card:hover {
+    background: rgba(212, 175, 55, 0.06);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(212, 175, 55, 0.15);
+  }
+
+  .service-icon {
+    font-size: 2.2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .product-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .product-card {
+    overflow: hidden;
+  }
+
+  .trust-item {
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .trust-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px)
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0)
+    }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .delay-1 {
+    animation-delay: 0.15s;
+  }
+
+  .delay-2 {
+    animation-delay: 0.3s;
+  }
+
+  .delay-3 {
+    animation-delay: 0.45s;
+  }
 </style>
 {% endblock %}
 
@@ -88,8 +215,8 @@
 <!-- HERO -->
 <section class="hero">
   <div style="position:relative; z-index:1; max-width:700px;">
-    <div class="hero-badge fade-up"><i class="fas fa-shield-alt"></i> Trusted Since 1998</div>
-    <h1 class="fade-up delay-1">Geetha Gold <br><em style="font-style:italic;color:#e8d070;">Trusted Deals.</em></h1>
+    <div class="hero-badge fade-up"><i class="fas fa-shield-alt"></i> Trusted Since 2000</div>
+    <h1 class="fade-up delay-1">Geetha Gold <br><em style="font-style:italic;color:#e8d070;">Trusted Deals</em></h1>
     <p class="fade-up delay-2">
       Experience real-time gold & silver pricing with complete transparency.
       India's most trusted bullion platform - where every gram is guaranteed.
@@ -106,7 +233,9 @@
   <h2 class="section-title">Live Market Rates</h2>
   <!-- <p class="section-sub">Auto-refreshed every 10 seconds &nbsp;•&nbsp; <span class="live-dot" style="display:inline-block"></span>&nbsp;LIVE</p> -->
 
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; max-width:900px; margin:0 auto;" id="rate-grid">
+  <div
+    style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; max-width:900px; margin:0 auto;"
+    id="rate-grid">
     <div class="glass rate-card gold-glow">
       <div class="rate-label">Gold 999 (24K) / 10g</div>
       <div class="rate-value" id="r-gold999">Loading…</div>
@@ -122,11 +251,11 @@
       <div class="rate-value" id="r-silver">Loading…</div>
       <div class="rate-change" id="c-silver"></div>
     </div>
-    <!-- <div class="glass rate-card gold-glow ">
+    <div class="glass rate-card gold-glow ">
       <div class="rate-label ">USD / INR</div>
       <div class="rate-value" id="r-usd">Loading…</div>
       <div class="rate-change" style="color:#8a7f6f; font-size:0.78rem;">Exchange Rate</div>
-    </div> -->
+    </div>
   </div>
   <div style="text-align:center; margin-top:2rem;">
     <a href="/live" class="btn-outline" style="font-size:0.85rem;">View Full Rate Board &rarr;</a>
@@ -138,7 +267,8 @@
   <h2 class="section-title">Our Services</h2>
   <p class="section-sub">Crafting elegance with trust & tradition</p>
 
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.8rem; max-width:1000px; margin:0 auto;">
+  <div
+    style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.8rem; max-width:1000px; margin:0 auto;">
 
     <!-- CUSTOM JEWELLERY -->
     <div class="glass service-card gold-glow">
@@ -183,15 +313,21 @@
 <section style="padding:5rem 4rem;">
   <h2 class="section-title">Featured Products</h2>
   <p class="section-sub">Handpicked from our collection</p>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; max-width:1000px; margin:0 auto;">
+  <div
+    style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; max-width:1000px; margin:0 auto;">
     {% for p in featured %}
     <div class="glass product-card gold-glow" style="border-radius:16px; overflow:hidden;">
-      <img src="{{ p.image }}" alt="{{ p.name }}" style="width:100%; height:240px; object-fit:cover; transition:transform 0.5s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      <img src="{{ p.image }}" alt="{{ p.name }}"
+        style="width:100%; height:240px; object-fit:cover; transition:transform 0.5s;"
+        onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       <div style="padding:1.2rem;">
-        <div style="font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold-dark); margin-bottom:0.3rem;">{{ p.category }}</div>
+        <div
+          style="font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold-dark); margin-bottom:0.3rem;">
+          {{ p.category }}</div>
         <h3 style="color:#e8d8b4; font-size:1.05rem; margin:0 0 0.3rem;">{{ p.name }}</h3>
         <div style="display:flex; gap:1rem; font-size:0.82rem; color:#6b6050;">
-          <span><i class="fas fa-weight-hanging" style="color:var(--gold-dark);margin-right:4px;"></i>{{ p.weight }}</span>
+          <span><i class="fas fa-weight-hanging" style="color:var(--gold-dark);margin-right:4px;"></i>{{ p.weight
+            }}</span>
           <span><i class="fas fa-star" style="color:var(--gold-dark);margin-right:4px;"></i>{{ p.purity }}</span>
         </div>
       </div>
@@ -207,13 +343,14 @@
 <section style="padding:5rem 4rem; background:#080503;">
   <h2 class="section-title">Why Choose Geetha Gold</h2>
   <p class="section-sub">Numbers that speak for themselves</p>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; max-width:900px; margin:0 auto 3rem;">
+  <div
+    style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; max-width:900px; margin:0 auto 3rem;">
     <div class="glass trust-item gold-glow">
       <div class="trust-num">25+</div>
       <div style="color:#6b6050; font-size:0.85rem; margin-top:0.3rem;">Years of Trust</div>
     </div>
     <div class="glass trust-item gold-glow">
-      <div class="trust-num">1K+</div>
+      <div class="trust-num">5k+</div>
       <div style="color:#6b6050; font-size:0.85rem; margin-top:0.3rem;">Happy Customers</div>
     </div>
     <div class="glass trust-item gold-glow">
@@ -225,7 +362,8 @@
       <div style="color:#6b6050; font-size:0.85rem; margin-top:0.3rem;">Live Support</div>
     </div>
   </div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; max-width:900px; margin:0 auto;">
+  <div
+    style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; max-width:900px; margin:0 auto;">
     <div class="glass" style="padding:1.5rem; display:flex; align-items:center; gap:1rem;">
       <i class="fas fa-shield-alt" style="color:var(--gold); font-size:1.5rem;"></i>
       <div>
@@ -261,28 +399,28 @@
 
 {% block scripts %}
 <script>
-async function fetchRates() {
-  try {
-    const res = await fetch('/api/rates');
-    const d = await res.json();
-    const g999 = d.gold_999_per_gram * 10;
-    const g916 = d.gold_916_per_gram * 10;
-    const silv = d.silver_per_gram * 10;
+  async function fetchRates() {
+    try {
+      const res = await fetch('/api/rates?t=' + Date.now());
+      const d = await res.json();
+      const g999 = d.gold_999_per_gram * 10;
+      const g916 = d.gold_916_per_gram * 10;
+      const silv = d.silver_per_gram * 10;
 
-    document.getElementById('r-gold999').textContent = '₹ ' + g999.toLocaleString('en-IN');
-    document.getElementById('r-gold916').textContent = '₹ ' + g916.toLocaleString('en-IN');
-    document.getElementById('r-silver').textContent = '₹ ' + silv.toLocaleString('en-IN');
-    document.getElementById('r-usd').textContent = '₹ ' + Number(d.usd_inr).toFixed(2);
+      document.getElementById('r-gold999').textContent = '₹ ' + g999.toLocaleString('en-IN');
+      document.getElementById('r-gold916').textContent = '₹ ' + g916.toLocaleString('en-IN');
+      document.getElementById('r-silver').textContent = '₹ ' + silv.toLocaleString('en-IN');
+      document.getElementById('r-usd').textContent = '₹ ' + Number(d.usd_inr).toFixed(2);
 
-    const src = d.source === 'live' ? '<span style="color:#4ade80">▲ Live</span>' : '<span style="color:#f59e0b">⚡ Cached</span>';
-    ['c-gold999','c-gold916','c-silver'].forEach(id => {
-      document.getElementById(id).innerHTML = src;
-    });
-  } catch(e) {
-    console.error('Rate fetch error', e);
+      const src = d.source === 'live' ? '<span style="color:#4ade80">▲ Live</span>' : '<span style="color:#f59e0b">⚡ Cached</span>';
+      ['c-gold999', 'c-gold916', 'c-silver'].forEach(id => {
+        document.getElementById(id).innerHTML = src;
+      });
+    } catch (e) {
+      console.error('Rate fetch error', e);
+    }
   }
-}
-fetchRates();
-setInterval(fetchRates, 60000);
+  fetchRates();
+  setInterval(fetchRates, 1000);
 </script>
 {% endblock %}

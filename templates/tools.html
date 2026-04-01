@@ -3,184 +3,307 @@
 
 {% block extra_style %}
 <style>
+  /* ── TAB BUTTONS ── */
+  .tab-btn {
+    padding: 0.55rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: transparent;
+    color: #6b6050;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
 
-/* ── TAB BUTTONS ── */
-.tab-btn {
-  padding: 0.55rem 1.2rem;
-  border-radius: 10px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  border: 1px solid rgba(212,175,55,0.2);
-  background: transparent;
-  color: #6b6050;
-  font-family: 'Poppins', sans-serif;
-  transition: all 0.2s;
-  letter-spacing: 0.3px;
-}
-.tab-btn:hover { color: var(--gold); border-color: rgba(212,175,55,0.45); background: rgba(212,175,55,0.06); }
-.tab-btn.active { background: var(--gold); color: #060402; border-color: var(--gold); font-weight: 700; box-shadow: 0 4px 16px rgba(212,175,55,0.3); }
+  .tab-btn:hover {
+    color: var(--gold);
+    border-color: rgba(212, 175, 55, 0.45);
+    background: rgba(212, 175, 55, 0.06);
+  }
 
-/* ── TOOL PANEL ── */
-.tool-panel { animation: fadeInUp 0.3s ease; }
-.tool-panel.hidden { display: none; }
-@keyframes fadeInUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  .tab-btn.active {
+    background: var(--gold);
+    color: #060402;
+    border-color: var(--gold);
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+  }
 
-/* ── INPUTS ── */
-.gold-input {
-  width: 100%;
-  background: rgba(0,0,0,0.35);
-  border: 1px solid rgba(212,175,55,0.2);
-  border-radius: 10px;
-  color: #e8d8b4;
-  padding: 0.72rem 1rem;
-  font-size: 0.88rem;
-  font-family: 'Poppins', sans-serif;
-  outline: none;
-  transition: border 0.2s, box-shadow 0.2s;
-  -webkit-appearance: none;
-  appearance: none;
-}
-.gold-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.12); }
-.gold-input::placeholder { color: #3d3020; }
-.gold-label {
-  display: block;
-  font-size: 0.72rem;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: #6b6050;
-  margin-bottom: 0.4rem;
-  font-weight: 500;
-}
+  /* ── TOOL PANEL ── */
+  .tool-panel {
+    animation: fadeInUp 0.3s ease;
+  }
 
-/* ── CARDS ── */
-.tool-card {
-  background: rgba(255,255,255,0.04);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(212,175,55,0.2);
-  border-radius: 16px;
-  padding: 2rem;
-}
-.result-card {
-  background: rgba(0,0,0,0.3);
-  border: 1px solid rgba(212,175,55,0.1);
-  border-radius: 12px;
-  padding: 1.2rem 1.4rem;
-}
+  .tool-panel.hidden {
+    display: none;
+  }
 
-/* ── BREAKDOWN ROWS ── */
-.breakdown-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid rgba(212,175,55,0.07);
-  font-size: 0.87rem;
-}
-.breakdown-row:last-child { border-bottom: none; }
-.breakdown-row .lbl { color: #6b6050; }
-.breakdown-row .val { color: #e8d8b4; font-weight: 600; }
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
 
-/* ── TOTAL HIGHLIGHT ── */
-.total-bar {
-  margin-top: 1rem;
-  padding: 1rem 1.2rem;
-  background: rgba(212,175,55,0.1);
-  border: 1px solid rgba(212,175,55,0.3);
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.total-lbl { color: var(--gold); font-weight: 600; font-size: 0.9rem; }
-.total-val { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); font-weight: 700; }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
-/* ── CALC BUTTON ── */
-.calc-btn {
-  width: 100%;
-  background: var(--gold);
-  color: #060402;
-  border: none;
-  padding: 0.85rem;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: 0.2s;
-  margin-top: 1.2rem;
-  font-family: 'Poppins', sans-serif;
-  letter-spacing: 0.3px;
-}
-.calc-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,175,55,0.3); }
+  /* ── INPUTS ── */
+  .gold-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    color: #e8d8b4;
+    padding: 0.72rem 1rem;
+    font-size: 0.88rem;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
 
-/* ── KARAT TABLE ── */
-.karat-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-.karat-table th {
-  color: var(--gold);
-  font-size: 0.72rem;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  padding: 0.7rem 1rem;
-  text-align: left;
-  border-bottom: 1px solid rgba(212,175,55,0.2);
-  font-weight: 600;
-  font-family: 'Poppins', sans-serif;
-}
-.karat-table td { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(212,175,55,0.06); color: #8a7f6f; }
-.karat-table tr:last-child td { border: none; }
-.karat-table tr:hover td { background: rgba(212,175,55,0.04); }
-.karat-table td:first-child { color: var(--gold); font-weight: 700; }
+  .gold-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+  }
 
-/* ── P/L BOX ── */
-.pl-result-box {
-  background: rgba(0,0,0,0.3);
-  border-radius: 14px;
-  padding: 1.5rem;
-  text-align: center;
-  border: 1px solid rgba(255,255,255,0.06);
-  margin-top: 1rem;
-  transition: background 0.3s, border-color 0.3s;
-}
-.pl-label { font-size: 0.75rem; color: #4b4030; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.5rem; }
-.pl-big   { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; }
+  .gold-input::placeholder {
+    color: #3d3020;
+  }
 
-/* ── CONVERTER RESULT ── */
-.conv-result-box {
-  padding: 1.5rem;
-  background: rgba(212,175,55,0.07);
-  border: 1px solid rgba(212,175,55,0.2);
-  border-radius: 12px;
-  text-align: center;
-}
-.conv-big  { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 700; }
-.conv-note { font-size: 0.8rem; color: #6b6050; margin-top: 0.4rem; }
+  .gold-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #6b6050;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
 
-/* ── SECTION BADGE ── */
-.section-badge {
-  display: inline-block;
-  font-size: 0.7rem;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--gold-dark);
-  background: rgba(212,175,55,0.08);
-  border: 1px solid rgba(212,175,55,0.15);
-  padding: 4px 14px;
-  border-radius: 100px;
-}
+  /* ── CARDS ── */
+  .tool-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 16px;
+    padding: 2rem;
+  }
 
-/* ── LAYOUT HELPERS ── */
-.grid-2   { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.grid-2-s { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.space-y > * + * { margin-top: 1rem; }
+  .result-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+  }
 
-/* ── CHART ── */
-.chart-wrap { position: relative; height: 360px; }
+  /* ── BREAKDOWN ROWS ── */
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.07);
+    font-size: 0.87rem;
+  }
 
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .grid-2, .grid-2-s { grid-template-columns: 1fr; }
-}
+  .breakdown-row:last-child {
+    border-bottom: none;
+  }
 
+  .breakdown-row .lbl {
+    color: #6b6050;
+  }
+
+  .breakdown-row .val {
+    color: #e8d8b4;
+    font-weight: 600;
+  }
+
+  /* ── TOTAL HIGHLIGHT ── */
+  .total-bar {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .total-lbl {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .total-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── CALC BUTTON ── */
+  .calc-btn {
+    width: 100%;
+    background: var(--gold);
+    color: #060402;
+    border: none;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  .calc-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+  }
+
+  /* ── KARAT TABLE ── */
+  .karat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  .karat-table th {
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .karat-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.06);
+    color: #8a7f6f;
+  }
+
+  .karat-table tr:last-child td {
+    border: none;
+  }
+
+  .karat-table tr:hover td {
+    background: rgba(212, 175, 55, 0.04);
+  }
+
+  .karat-table td:first-child {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── P/L BOX ── */
+  .pl-result-box {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: 1rem;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .pl-label {
+    font-size: 0.75rem;
+    color: #4b4030;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .pl-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+  }
+
+  /* ── CONVERTER RESULT ── */
+  .conv-result-box {
+    padding: 1.5rem;
+    background: rgba(212, 175, 55, 0.07);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .conv-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .conv-note {
+    font-size: 0.8rem;
+    color: #6b6050;
+    margin-top: 0.4rem;
+  }
+
+  /* ── SECTION BADGE ── */
+  .section-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 4px 14px;
+    border-radius: 100px;
+  }
+
+  /* ── LAYOUT HELPERS ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .grid-2-s {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .space-y>*+* {
+    margin-top: 1rem;
+  }
+
+  /* ── CHART ── */
+  .chart-wrap {
+    position: relative;
+    height: 360px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+
+    .grid-2,
+    .grid-2-s {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 {% endblock %}
 
@@ -196,7 +319,9 @@
     <p style="color:#4b4030; font-size:0.83rem; letter-spacing:1.5px; text-transform:uppercase; margin:0;">
       Calculate &nbsp;•&nbsp; Convert &nbsp;•&nbsp; Analyse &nbsp;•&nbsp; Plan
     </p>
-    <div style="height:2px; width:60px; background:linear-gradient(90deg,var(--gold),transparent); margin-top:0.8rem; border-radius:2px;"></div>
+    <div
+      style="height:2px; width:60px; background:linear-gradient(90deg,var(--gold),transparent); margin-top:0.8rem; border-radius:2px;">
+    </div>
   </div>
 
   <!-- TABS -->
@@ -224,11 +349,13 @@
       <!-- INPUTS COLUMN -->
       <div class="tool-card">
         <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:1.8rem;">
-          <div style="width:46px;height:46px;background:rgba(212,175,55,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <div
+            style="width:46px;height:46px;background:rgba(212,175,55,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i class="fas fa-calculator" style="color:var(--gold);font-size:1.1rem;"></i>
           </div>
           <div>
-            <h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#e8d8b4;margin:0;">Gold Price Calculator</h2>
+            <h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#e8d8b4;margin:0;">Gold Price
+              Calculator</h2>
             <div style="font-size:0.75rem;color:#4b4030;margin-top:2px;">Live rate-based jewellery estimator</div>
           </div>
         </div>
@@ -236,7 +363,8 @@
         <div class="space-y">
           <div>
             <label class="gold-label">Weight (grams)</label>
-            <input type="number" id="calc-weight" class="gold-input" placeholder="e.g. 10" value="10" min="0" step="0.1" oninput="calcGold()">
+            <input type="number" id="calc-weight" class="gold-input" placeholder="e.g. 10" value="10" min="0" step="0.1"
+              oninput="calcGold()">
           </div>
           <div>
             <label class="gold-label">Purity</label>
@@ -251,16 +379,19 @@
           </div>
           <div>
             <label class="gold-label">Current 24K Rate (₹ / gram)</label>
-            <input type="number" id="calc-rate24" class="gold-input" placeholder="Fetching live…" step="1" oninput="calcGold()">
+            <input type="number" id="calc-rate24" class="gold-input" placeholder="Fetching live…" step="1"
+              oninput="calcGold()">
           </div>
           <div class="grid-2-s">
             <div>
               <label class="gold-label">Making Charges (%)</label>
-              <input type="number" id="calc-making" class="gold-input" value="12" min="0" max="50" step="0.5" oninput="calcGold()">
+              <input type="number" id="calc-making" class="gold-input" value="12" min="0" max="50" step="0.5"
+                oninput="calcGold()">
             </div>
             <div>
               <label class="gold-label">GST (%)</label>
-              <input type="number" id="calc-gst" class="gold-input" value="3" min="0" max="30" step="0.5" oninput="calcGold()">
+              <input type="number" id="calc-gst" class="gold-input" value="3" min="0" max="30" step="0.5"
+                oninput="calcGold()">
             </div>
           </div>
         </div>
@@ -273,30 +404,36 @@
       <!-- OUTPUT COLUMN -->
       <div class="tool-card" style="background:rgba(0,0,0,0.22);">
         <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:1.8rem;">
-          <div style="width:46px;height:46px;background:rgba(212,175,55,0.07);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <div
+            style="width:46px;height:46px;background:rgba(212,175,55,0.07);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i class="fas fa-receipt" style="color:var(--gold-dark);font-size:1.1rem;"></i>
           </div>
           <div>
-            <h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#e8d8b4;margin:0;">Price Breakdown</h2>
+            <h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#e8d8b4;margin:0;">Price Breakdown
+            </h2>
             <div style="font-size:0.75rem;color:#4b4030;margin-top:2px;">Detailed cost analysis</div>
           </div>
         </div>
 
         <div class="result-card">
           <div class="breakdown-row">
-            <span class="lbl"><i class="fas fa-coins" style="color:var(--gold-dark);margin-right:6px;font-size:0.72rem;"></i>Gold Metal Value</span>
+            <span class="lbl"><i class="fas fa-coins"
+                style="color:var(--gold-dark);margin-right:6px;font-size:0.72rem;"></i>Gold Metal Value</span>
             <span class="val" id="out-goldval">₹ —</span>
           </div>
           <div class="breakdown-row">
-            <span class="lbl"><i class="fas fa-tools" style="color:var(--gold-dark);margin-right:6px;font-size:0.72rem;"></i>Making Charges</span>
+            <span class="lbl"><i class="fas fa-tools"
+                style="color:var(--gold-dark);margin-right:6px;font-size:0.72rem;"></i>Making Charges</span>
             <span class="val" id="out-making">₹ —</span>
           </div>
-          <div class="breakdown-row" style="border-top:1px solid rgba(212,175,55,0.1);margin-top:0.2rem;padding-top:0.75rem;">
+          <div class="breakdown-row"
+            style="border-top:1px solid rgba(212,175,55,0.1);margin-top:0.2rem;padding-top:0.75rem;">
             <span class="lbl">Sub Total</span>
             <span class="val" id="out-subtotal">₹ —</span>
           </div>
           <div class="breakdown-row">
-            <span class="lbl"><i class="fas fa-percent" style="color:var(--gold-dark);margin-right:6px;font-size:0.72rem;"></i>GST Amount</span>
+            <span class="lbl"><i class="fas fa-percent"
+                style="color:var(--gold-dark);margin-right:6px;font-size:0.72rem;"></i>GST Amount</span>
             <span class="val" id="out-gst">₹ —</span>
           </div>
         </div>
@@ -309,7 +446,8 @@
           <div class="total-val" id="out-total">₹ —</div>
         </div>
 
-        <div style="margin-top:1rem;padding:0.75rem 1rem;background:rgba(251,191,36,0.05);border:1px solid rgba(251,191,36,0.1);border-radius:8px;font-size:0.75rem;color:#4b4030;display:flex;align-items:center;gap:6px;">
+        <div
+          style="margin-top:1rem;padding:0.75rem 1rem;background:rgba(251,191,36,0.05);border:1px solid rgba(251,191,36,0.1);border-radius:8px;font-size:0.75rem;color:#4b4030;display:flex;align-items:center;gap:6px;">
           <i class="fas fa-info-circle" style="color:#78641a;"></i>
           Indicative only. Final rate at showroom may differ.
         </div>
@@ -326,11 +464,13 @@
       <!-- CONVERTER INPUT -->
       <div class="tool-card">
         <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:1.8rem;">
-          <div style="width:46px;height:46px;background:rgba(212,175,55,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <div
+            style="width:46px;height:46px;background:rgba(212,175,55,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i class="fas fa-exchange-alt" style="color:var(--gold);font-size:1.1rem;"></i>
           </div>
           <div>
-            <h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#e8d8b4;margin:0;">Purity Converter</h2>
+            <h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#e8d8b4;margin:0;">Purity Converter
+            </h2>
             <div style="font-size:0.75rem;color:#4b4030;margin-top:2px;">Convert gold weight between karats</div>
           </div>
         </div>
@@ -338,7 +478,8 @@
         <div class="space-y">
           <div>
             <label class="gold-label">Weight (grams)</label>
-            <input type="number" id="conv-weight" class="gold-input" placeholder="e.g. 10" value="10" step="0.001" oninput="convertPurity()">
+            <input type="number" id="conv-weight" class="gold-input" placeholder="e.g. 10" value="10" step="0.001"
+              oninput="convertPurity()">
           </div>
           <div class="grid-2-s">
             <div>
@@ -365,7 +506,9 @@
         </div>
 
         <div class="conv-result-box" style="margin-top:1.5rem;">
-          <div style="font-size:0.72rem;color:#4b4030;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:0.4rem;">Equivalent Weight</div>
+          <div
+            style="font-size:0.72rem;color:#4b4030;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:0.4rem;">
+            Equivalent Weight</div>
           <div class="conv-big" id="conv-val">— g</div>
           <div class="conv-note" id="conv-note">Enter weight above to convert</div>
         </div>
@@ -382,19 +525,52 @@
         </h3>
         <table class="karat-table">
           <thead>
-            <tr><th>Karat</th><th>Parts / 1000</th><th>Purity %</th><th>Fineness</th></tr>
+            <tr>
+              <th>Karat</th>
+              <th>Parts / 1000</th>
+              <th>Purity %</th>
+              <th>Fineness</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td>24K</td><td>999</td><td>99.9%</td><td style="color:#ffffff;font-size:0.78rem;">999</td></tr>
-            <tr><td>22K</td><td>916</td><td>91.6%</td><td style="color:#f7f3f0;font-size:0.78rem;">916</td></tr>
-            <tr><td>21K</td><td>875</td><td>87.5%</td><td style="color:#f7f3f0;font-size:0.78rem;">875</td></tr>
-            <tr><td>18K</td><td>750</td><td>75.0%</td><td style="color:#f7f3f0;font-size:0.78rem;">750</td></tr>
-            <tr><td>14K</td><td>585</td><td>58.5%</td><td style="color:#f7f3f0;font-size:0.78rem;">585</td></tr>
+            <tr>
+              <td>24K</td>
+              <td>999</td>
+              <td>99.9%</td>
+              <td style="color:#ffffff;font-size:0.78rem;">999</td>
+            </tr>
+            <tr>
+              <td>22K</td>
+              <td>916</td>
+              <td>91.6%</td>
+              <td style="color:#f7f3f0;font-size:0.78rem;">916</td>
+            </tr>
+            <tr>
+              <td>21K</td>
+              <td>875</td>
+              <td>87.5%</td>
+              <td style="color:#f7f3f0;font-size:0.78rem;">875</td>
+            </tr>
+            <tr>
+              <td>18K</td>
+              <td>750</td>
+              <td>75.0%</td>
+              <td style="color:#f7f3f0;font-size:0.78rem;">750</td>
+            </tr>
+            <tr>
+              <td>14K</td>
+              <td>585</td>
+              <td>58.5%</td>
+              <td style="color:#f7f3f0;font-size:0.78rem;">585</td>
+            </tr>
           </tbody>
         </table>
 
-        <div style="margin-top:1.5rem;padding:1rem 1.1rem;background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.1);border-radius:10px;">
-          <div style="font-size:0.7rem;letter-spacing:1.2px;text-transform:uppercase;color:#4b4030;margin-bottom:0.6rem;font-weight:600;">Conversion Formula</div>
+        <div
+          style="margin-top:1.5rem;padding:1rem 1.1rem;background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.1);border-radius:10px;">
+          <div
+            style="font-size:0.7rem;letter-spacing:1.2px;text-transform:uppercase;color:#4b4030;margin-bottom:0.6rem;font-weight:600;">
+            Conversion Formula</div>
           <div style="font-family:monospace;font-size:0.85rem;color:#6b6050;line-height:2;">
             Equivalent weight =<br>
             <span style="color:var(--gold);">Input × (From Karat ÷ To Karat)</span>
@@ -413,11 +589,13 @@
       <!-- P/L INPUTS -->
       <div class="tool-card">
         <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:1.8rem;">
-          <div style="width:46px;height:46px;background:rgba(212,175,55,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <div
+            style="width:46px;height:46px;background:rgba(212,175,55,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i class="fas fa-chart-line" style="color:var(--gold);font-size:1.1rem;"></i>
           </div>
           <div>
-            <h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#e8d8b4;margin:0;">Profit / Loss Calculator</h2>
+            <h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#e8d8b4;margin:0;">Profit / Loss
+              Calculator</h2>
             <div style="font-size:0.75rem;color:#4b4030;margin-top:2px;">Analyse your gold investment returns</div>
           </div>
         </div>
@@ -452,15 +630,18 @@
 
         <div class="result-card" style="margin-bottom:1rem;">
           <div class="breakdown-row">
-            <span class="lbl"><i class="fas fa-arrow-down" style="color:#f87171;margin-right:6px;font-size:0.75rem;"></i>Amount Invested</span>
+            <span class="lbl"><i class="fas fa-arrow-down"
+                style="color:#f87171;margin-right:6px;font-size:0.75rem;"></i>Amount Invested</span>
             <span class="val" id="pl-invested">₹ —</span>
           </div>
           <div class="breakdown-row">
-            <span class="lbl"><i class="fas fa-arrow-up" style="color:#4ade80;margin-right:6px;font-size:0.75rem;"></i>Sale Return</span>
+            <span class="lbl"><i class="fas fa-arrow-up"
+                style="color:#4ade80;margin-right:6px;font-size:0.75rem;"></i>Sale Return</span>
             <span class="val" id="pl-return">₹ —</span>
           </div>
           <div class="breakdown-row">
-            <span class="lbl"><i class="fas fa-weight-hanging" style="color:var(--gold-dark);margin-right:6px;font-size:0.75rem;"></i>Total Weight</span>
+            <span class="lbl"><i class="fas fa-weight-hanging"
+                style="color:var(--gold-dark);margin-right:6px;font-size:0.75rem;"></i>Total Weight</span>
             <span class="val" id="pl-wt-disp">— g</span>
           </div>
         </div>
@@ -510,194 +691,194 @@
 
 {% block scripts %}
 <script>
-/* ── STATE ── */
-let liveGold999 = 7245, liveGold916 = 6640;
+  /* ── STATE ── */
+  let liveGold999 = 7245, liveGold916 = 6640;
 
-async function loadRates() {
-  try {
-    const r = await fetch('/api/rates').then(r => r.json());
-    liveGold999 = r.gold_999_per_gram;
-    liveGold916 = r.gold_916_per_gram;
-    const rateEl = document.getElementById('calc-rate24');
-    if (rateEl && !rateEl._edited) rateEl.value = liveGold999;
-    calcGold();
-    convertPurity();
-  } catch(e) {}
-}
-document.getElementById('calc-rate24').addEventListener('input', function(){ this._edited = true; });
-loadRates();
-
-/* ── FORMAT ── */
-function fmt(n) {
-  if (isNaN(n) || !isFinite(n)) return '₹ —';
-  return '₹\u2009' + Math.round(n).toLocaleString('en-IN');
-}
-
-/* ── TAB SWITCH ── */
-function showTool(name) {
-  document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tool-' + name).classList.remove('hidden');
-  document.getElementById('t-' + name).classList.add('active');
-  if (name === 'history') loadChart();
-}
-
-/* ══ TAB 1: GOLD CALCULATOR ══ */
-function calcGold() {
-  const w      = parseFloat(document.getElementById('calc-weight').value);
-  const purity = parseFloat(document.getElementById('calc-purity').value);
-  const rate24 = parseFloat(document.getElementById('calc-rate24').value) || liveGold999;
-  const makPct = parseFloat(document.getElementById('calc-making').value) || 0;
-  const gstPct = parseFloat(document.getElementById('calc-gst').value)    || 0;
-
-  if (!w || !purity) { return; }
-
-  const effectiveRate = rate24 * (purity / 999);
-  const goldVal  = w * effectiveRate;
-  const making   = goldVal * makPct / 100;
-  const subtotal = goldVal + making;
-  const gstAmt   = subtotal * gstPct / 100;
-  const total    = subtotal + gstAmt;
-
-  document.getElementById('out-goldval').textContent  = fmt(goldVal);
-  document.getElementById('out-making').textContent   = fmt(making);
-  document.getElementById('out-subtotal').textContent = fmt(subtotal);
-  document.getElementById('out-gst').textContent      = fmt(gstAmt);
-  document.getElementById('out-total').textContent    = fmt(total);
-}
-
-/* ══ TAB 2: PURITY CONVERTER ══ */
-function convertPurity() {
-  const w    = parseFloat(document.getElementById('conv-weight').value);
-  const from = parseFloat(document.getElementById('conv-from').value);
-  const to   = parseFloat(document.getElementById('conv-to').value);
-
-  if (!w || from === to) {
-    document.getElementById('conv-val').textContent  = w ? w + ' g' : '— g';
-    document.getElementById('conv-note').textContent = from === to ? 'Same karat — no change' : 'Enter weight to convert';
-    return;
+  async function loadRates() {
+    try {
+      const r = await fetch('/api/rates?t=' + Date.now()).then(r => r.json());
+      liveGold999 = r.gold_999_per_gram;
+      liveGold916 = r.gold_916_per_gram;
+      const rateEl = document.getElementById('calc-rate24');
+      if (rateEl && !rateEl._edited) rateEl.value = liveGold999;
+      calcGold();
+      convertPurity();
+    } catch (e) { }
   }
-  const eq = (w * from / to).toFixed(4);
-  document.getElementById('conv-val').textContent  = eq + ' g';
-  document.getElementById('conv-note').textContent = `${w}g of ${from}K  =  ${eq}g of ${to}K`;
-}
+  document.getElementById('calc-rate24').addEventListener('input', function () { this._edited = true; });
+  loadRates();
 
-/* ══ TAB 3: PROFIT / LOSS ══ */
-function calcPL() {
-  const buy  = parseFloat(document.getElementById('pl-buy').value);
-  const sell = parseFloat(document.getElementById('pl-sell').value);
-  const w    = parseFloat(document.getElementById('pl-weight').value);
-
-  if (!buy || !sell || !w) {
-    document.getElementById('pl-wt-disp').textContent  = w ? w + ' g' : '— g';
-    return;
+  /* ── FORMAT ── */
+  function fmt(n) {
+    if (isNaN(n) || !isFinite(n)) return '₹ —';
+    return '₹\u2009' + Math.round(n).toLocaleString('en-IN');
   }
 
-  const invested = buy  * w;
-  const ret      = sell * w;
-  const net      = ret - invested;
-  const pct      = ((net / invested) * 100).toFixed(2);
-  const profit   = net >= 0;
-
-  document.getElementById('pl-invested').textContent = fmt(invested);
-  document.getElementById('pl-return').textContent   = fmt(ret);
-  document.getElementById('pl-wt-disp').textContent  = w + ' g';
-
-  const netEl = document.getElementById('pl-net');
-  netEl.textContent = fmt(Math.abs(net));
-  netEl.style.color = profit ? '#4ade80' : '#f87171';
-
-  document.getElementById('pl-pct').innerHTML =
-    `<span style="color:${profit?'#4ade80':'#f87171'};font-size:1rem;">${profit?'▲':'▼'} ${Math.abs(pct)}% ${profit?'gain':'loss'}</span>`;
-
-  const box = document.getElementById('pl-result-box');
-  box.style.borderColor = profit ? 'rgba(74,222,128,0.25)' : 'rgba(248,113,113,0.25)';
-  box.style.background  = profit ? 'rgba(74,222,128,0.06)' : 'rgba(248,113,113,0.06)';
-}
-
-/* ══ TAB 4: PRICE HISTORY CHART ══ */
-let histChart = null;
-
-function buildMockData() {
-  const labels = [], prices = [];
-  let base = liveGold999 * 0.968;
-  for (let i = 29; i >= 0; i--) {
-    const d = new Date(); d.setDate(d.getDate() - i);
-    labels.push(d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }));
-    base += (Math.random() - 0.46) * 90;
-    prices.push(Math.round(base));
+  /* ── TAB SWITCH ── */
+  function showTool(name) {
+    document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tool-' + name).classList.remove('hidden');
+    document.getElementById('t-' + name).classList.add('active');
+    if (name === 'history') loadChart();
   }
-  prices[prices.length - 1] = Math.round(liveGold999);
-  return { labels, prices };
-}
 
-function loadChart() {
-  const { labels, prices } = buildMockData();
-  const ctx = document.getElementById('priceHistoryChart').getContext('2d');
-  if (histChart) histChart.destroy();
+  /* ══ TAB 1: GOLD CALCULATOR ══ */
+  function calcGold() {
+    const w = parseFloat(document.getElementById('calc-weight').value);
+    const purity = parseFloat(document.getElementById('calc-purity').value);
+    const rate24 = parseFloat(document.getElementById('calc-rate24').value) || liveGold999;
+    const makPct = parseFloat(document.getElementById('calc-making').value) || 0;
+    const gstPct = parseFloat(document.getElementById('calc-gst').value) || 0;
 
-  histChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels,
-      datasets: [{
-        label: 'Gold 999 (₹/g)',
-        data: prices,
-        borderColor: '#D4AF37',
-        backgroundColor: (c) => {
-          const g = c.chart.ctx.createLinearGradient(0, 0, 0, 360);
-          g.addColorStop(0, 'rgba(212,175,55,0.2)');
-          g.addColorStop(1, 'rgba(212,175,55,0)');
-          return g;
-        },
-        borderWidth: 2.5,
-        pointRadius: 3,
-        pointHoverRadius: 7,
-        pointBackgroundColor: '#D4AF37',
-        pointBorderColor: '#0E0A05',
-        pointBorderWidth: 2,
-        fill: true,
-        tension: 0.42
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { labels: { color: '#6b6050', font: { family: 'Poppins', size: 12 }, boxWidth: 14 } },
-        tooltip: {
-          backgroundColor: 'rgba(8,5,2,0.97)',
-          titleColor: '#D4AF37',
-          bodyColor: '#c8bfa8',
-          borderColor: 'rgba(212,175,55,0.3)',
-          borderWidth: 1,
-          padding: 12,
-          callbacks: { label: c => '  ₹\u2009' + c.parsed.y.toLocaleString('en-IN') + ' / gram' }
-        }
-      },
-      scales: {
-        x: {
-          ticks: { color: '#4b4030', font: { size: 11, family: 'Poppins' }, maxRotation: 42 },
-          grid:  { color: 'rgba(255,255,255,0.03)' }
-        },
-        y: {
-          ticks: {
-            color: '#4b4030',
-            font: { size: 11, family: 'Poppins' },
-            callback: v => '₹' + v.toLocaleString('en-IN')
+    if (!w || !purity) { return; }
+
+    const effectiveRate = rate24 * (purity / 999);
+    const goldVal = w * effectiveRate;
+    const making = goldVal * makPct / 100;
+    const subtotal = goldVal + making;
+    const gstAmt = subtotal * gstPct / 100;
+    const total = subtotal + gstAmt;
+
+    document.getElementById('out-goldval').textContent = fmt(goldVal);
+    document.getElementById('out-making').textContent = fmt(making);
+    document.getElementById('out-subtotal').textContent = fmt(subtotal);
+    document.getElementById('out-gst').textContent = fmt(gstAmt);
+    document.getElementById('out-total').textContent = fmt(total);
+  }
+
+  /* ══ TAB 2: PURITY CONVERTER ══ */
+  function convertPurity() {
+    const w = parseFloat(document.getElementById('conv-weight').value);
+    const from = parseFloat(document.getElementById('conv-from').value);
+    const to = parseFloat(document.getElementById('conv-to').value);
+
+    if (!w || from === to) {
+      document.getElementById('conv-val').textContent = w ? w + ' g' : '— g';
+      document.getElementById('conv-note').textContent = from === to ? 'Same karat — no change' : 'Enter weight to convert';
+      return;
+    }
+    const eq = (w * from / to).toFixed(4);
+    document.getElementById('conv-val').textContent = eq + ' g';
+    document.getElementById('conv-note').textContent = `${w}g of ${from}K  =  ${eq}g of ${to}K`;
+  }
+
+  /* ══ TAB 3: PROFIT / LOSS ══ */
+  function calcPL() {
+    const buy = parseFloat(document.getElementById('pl-buy').value);
+    const sell = parseFloat(document.getElementById('pl-sell').value);
+    const w = parseFloat(document.getElementById('pl-weight').value);
+
+    if (!buy || !sell || !w) {
+      document.getElementById('pl-wt-disp').textContent = w ? w + ' g' : '— g';
+      return;
+    }
+
+    const invested = buy * w;
+    const ret = sell * w;
+    const net = ret - invested;
+    const pct = ((net / invested) * 100).toFixed(2);
+    const profit = net >= 0;
+
+    document.getElementById('pl-invested').textContent = fmt(invested);
+    document.getElementById('pl-return').textContent = fmt(ret);
+    document.getElementById('pl-wt-disp').textContent = w + ' g';
+
+    const netEl = document.getElementById('pl-net');
+    netEl.textContent = fmt(Math.abs(net));
+    netEl.style.color = profit ? '#4ade80' : '#f87171';
+
+    document.getElementById('pl-pct').innerHTML =
+      `<span style="color:${profit ? '#4ade80' : '#f87171'};font-size:1rem;">${profit ? '▲' : '▼'} ${Math.abs(pct)}% ${profit ? 'gain' : 'loss'}</span>`;
+
+    const box = document.getElementById('pl-result-box');
+    box.style.borderColor = profit ? 'rgba(74,222,128,0.25)' : 'rgba(248,113,113,0.25)';
+    box.style.background = profit ? 'rgba(74,222,128,0.06)' : 'rgba(248,113,113,0.06)';
+  }
+
+  /* ══ TAB 4: PRICE HISTORY CHART ══ */
+  let histChart = null;
+
+  function buildMockData() {
+    const labels = [], prices = [];
+    let base = liveGold999 * 0.968;
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i);
+      labels.push(d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }));
+      base += (Math.random() - 0.46) * 90;
+      prices.push(Math.round(base));
+    }
+    prices[prices.length - 1] = Math.round(liveGold999);
+    return { labels, prices };
+  }
+
+  function loadChart() {
+    const { labels, prices } = buildMockData();
+    const ctx = document.getElementById('priceHistoryChart').getContext('2d');
+    if (histChart) histChart.destroy();
+
+    histChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Gold 999 (₹/g)',
+          data: prices,
+          borderColor: '#D4AF37',
+          backgroundColor: (c) => {
+            const g = c.chart.ctx.createLinearGradient(0, 0, 0, 360);
+            g.addColorStop(0, 'rgba(212,175,55,0.2)');
+            g.addColorStop(1, 'rgba(212,175,55,0)');
+            return g;
           },
-          grid: { color: 'rgba(255,255,255,0.04)' }
+          borderWidth: 2.5,
+          pointRadius: 3,
+          pointHoverRadius: 7,
+          pointBackgroundColor: '#D4AF37',
+          pointBorderColor: '#0E0A05',
+          pointBorderWidth: 2,
+          fill: true,
+          tension: 0.42
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { color: '#6b6050', font: { family: 'Poppins', size: 12 }, boxWidth: 14 } },
+          tooltip: {
+            backgroundColor: 'rgba(8,5,2,0.97)',
+            titleColor: '#D4AF37',
+            bodyColor: '#c8bfa8',
+            borderColor: 'rgba(212,175,55,0.3)',
+            borderWidth: 1,
+            padding: 12,
+            callbacks: { label: c => '  ₹\u2009' + c.parsed.y.toLocaleString('en-IN') + ' / gram' }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#4b4030', font: { size: 11, family: 'Poppins' }, maxRotation: 42 },
+            grid: { color: 'rgba(255,255,255,0.03)' }
+          },
+          y: {
+            ticks: {
+              color: '#4b4030',
+              font: { size: 11, family: 'Poppins' },
+              callback: v => '₹' + v.toLocaleString('en-IN')
+            },
+            grid: { color: 'rgba(255,255,255,0.04)' }
+          }
         }
       }
-    }
-  });
-}
+    });
+  }
 
-/* ── INIT ── */
-document.addEventListener('DOMContentLoaded', () => {
-  loadRates();
-  convertPurity();
-});
+  /* ── INIT ── */
+  document.addEventListener('DOMContentLoaded', () => {
+    loadRates();
+    convertPurity();
+  });
 </script>
 {% endblock %}

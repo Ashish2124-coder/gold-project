@@ -3,20 +3,176 @@
 
 {% block extra_style %}
 <style>
-.rate-big { font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:700; color:var(--gold); }
-.rate-row { display:flex; justify-content:space-between; align-items:center; padding:0.8rem 0; border-bottom:1px solid rgba(212,175,55,0.08); }
-.rate-row:last-child { border:none; }
-.spinner { width:32px; height:32px; border:3px solid rgba(212,175,55,0.2); border-top-color:var(--gold); border-radius:50%; animation:spin 0.7s linear infinite; margin:2rem auto; }
-@keyframes spin { to { transform:rotate(360deg); } }
-.signal-bull { background:#14532d; border:1px solid #22c55e; color:#4ade80; padding:6px 18px; border-radius:100px; font-size:0.82rem; font-weight:600; display:inline-flex; align-items:center; gap:6px; }
-.signal-bear { background:#7f1d1d; border:1px solid #ef4444; color:#f87171; padding:6px 18px; border-radius:100px; font-size:0.82rem; font-weight:600; display:inline-flex; align-items:center; gap:6px; }
-table { width:100%; border-collapse:collapse; }
-th { color:var(--gold); font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; padding:0.8rem; border-bottom:1px solid var(--border-gold); font-family:'Poppins',sans-serif; font-weight:600; }
-td { padding:0.9rem; font-size:0.88rem; border-bottom:1px solid rgba(212,175,55,0.06); text-align:center; }
-tr:hover td { background:rgba(212,175,55,0.04); }
-.refresh-bar { height:3px; background:rgba(212,175,55,0.15); border-radius:2px; overflow:hidden; margin-bottom:1rem; }
-.refresh-fill { height:100%; background:var(--gold); border-radius:2px; animation: refill 10s linear infinite; }
-@keyframes refill { from{width:0%} to{width:100%} }
+  .rate-big {
+    font-family: "Times New Roman", monospace;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .rate-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+  }
+
+  .rate-row:last-child {
+    border: none;
+  }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(212, 175, 55, 0.2);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 2rem auto;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .signal-bull {
+    background: #14532d;
+    border: 1px solid #22c55e;
+    color: #4ade80;
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .signal-bear {
+    background: #7f1d1d;
+    border: 1px solid #ef4444;
+    color: #f87171;
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--border-gold);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 0.9rem;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.06);
+    text-align: center;
+  }
+
+  tr:hover td {
+    background: rgba(212, 175, 55, 0.04);
+  }
+
+  .refresh-bar {
+    height: 3px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .refresh-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: refill 10s linear infinite;
+  }
+
+  @keyframes refill {
+    from {
+      width: 0%
+    }
+
+    to {
+      width: 100%
+    }
+  }
+
+  /* NEW: High / Low color indicators */
+  .val-high {
+    color: #4ade80;
+    font-weight: 600;
+  }
+
+  .val-low {
+    color: #f87171;
+    font-weight: 600;
+  }
+
+  /* NEW: Section header for sub-tables */
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    padding: 0.6rem 0.8rem;
+    background: rgba(212, 175, 55, 0.08);
+    border-left: 3px solid var(--gold);
+  }
+
+  /* NEW: Futures badge */
+  .badge-futures {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .badge-spot {
+    background: rgba(134, 239, 172, 0.1);
+    color: #86efac;
+    border: 1px solid rgba(134, 239, 172, 0.25);
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .badge-comm {
+    background: rgba(147, 197, 253, 0.1);
+    color: #93c5fd;
+    border: 1px solid rgba(147, 197, 253, 0.25);
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
 </style>
 {% endblock %}
 
@@ -24,19 +180,18 @@ tr:hover td { background:rgba(212,175,55,0.04); }
 <div style="padding:3rem 4rem; max-width:1300px; margin:0 auto;">
 
   <!-- HEADER -->
-  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
+  <div
+    style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
     <div>
       <h1 style="font-size:2.5rem; color:var(--gold); margin:0 0 0.3rem;">Live Market Rates</h1>
       <div style="display:flex; align-items:center; gap:8px; color:#6b6050; font-size:0.85rem;">
-        <span class="live-dot"></span>  Last updated: <span id="last-updated">—</span>
+        <span class="live-dot"></span> Last updated: <span id="last-updated">—</span>
       </div>
     </div>
     <div id="market-signal">—</div>
   </div>
 
-  <!-- REFRESH BAR
-  <div class="refresh-bar"><div class="refresh-fill"></div></div> -->
-
+  
   <!-- TWO COLUMN -->
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem;">
 
@@ -53,24 +208,48 @@ tr:hover td { background:rgba(212,175,55,0.04); }
       <div id="gold-content" style="display:none;">
         <!-- 24K -->
         <div style="margin-bottom:1.5rem;">
-          <div style="font-size:0.75rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-dark); margin-bottom:0.5rem;">24K — 999 Purity</div>
-          <div class="rate-row"><span style="color:#d6d6d3;">1 gram</span><span class="rate-big" style="font-size:1.4rem;" id="g999-1g">—</span></div>
-          <div class="rate-row"><span style="color:#eceae6;">8 gram</span><span class="rate-big" style="font-size:1.4rem;" id="g999-8g">—</span></div>
-          <div class="rate-row"><span style="color:#e4e0dc;">10 gram</span><span class="rate-big" style="font-size:1.6rem;" id="g999-10g">—</span></div>
-          <div style="display:flex; justify-content:space-between; margin-top:0.8rem; padding:0.7rem; background:rgba(212,175,55,0.06); border-radius:8px;">
-            <div><div style="font-size:0.72rem; color:#ebe8e4;">Yesterday (10g)</div><div style="color:#e8d8b4; font-size:0.9rem;" id="g999-yest">—</div></div>
-            <div style="text-align:right;"><div style="font-size:0.72rem; color:#6b6050;">Change</div><div style="font-size:0.9rem;" id="g999-chg">—</div></div>
+          <div
+            style="font-size:1rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-dark); margin-bottom:0.5rem;">
+            24K - 999 Purity</div>
+          <div class="rate-row"><span style="color:#d6d6d3;">1 gram</span><span class="rate-big"
+              style="font-size:1.4rem;" id="g999-1g">—</span></div>
+          <div class="rate-row"><span style="color:#eceae6;">8 gram</span><span class="rate-big"
+              style="font-size:1.4rem;" id="g999-8g">—</span></div>
+          <div class="rate-row"><span style="color:#e4e0dc;">10 gram</span><span class="rate-big"
+              style="font-size:1.6rem;" id="g999-10g">—</span></div>
+          <div
+            style="display:flex; justify-content:space-between; margin-top:0.8rem; padding:0.7rem; background:rgba(212,175,55,0.06); border-radius:8px;">
+            <div>
+              <div style="font-size:0.72rem; color:#ebe8e4;">Yesterday (10g)</div>
+              <div style="color:#e8d8b4; font-size:0.9rem;" id="g999-yest">—</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.72rem; color:#6b6050;">Change</div>
+              <div style="font-size:0.9rem;" id="g999-chg">—</div>
+            </div>
           </div>
         </div>
         <!-- 22K -->
         <div>
-          <div style="font-size:0.75rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-dark); margin-bottom:0.5rem;">22K — 916 Purity</div>
-          <div class="rate-row"><span style="color:#f7f2ec;">1 gram</span><span class="rate-big" style="font-size:1.4rem;" id="g916-1g">—</span></div>
-          <div class="rate-row"><span style="color:#fffcf7;">8 gram</span><span class="rate-big" style="font-size:1.4rem;" id="g916-8g">—</span></div>
-          <div class="rate-row"><span style="color:#ddd9d4;">10 gram</span><span class="rate-big" style="font-size:1.6rem;" id="g916-10g">—</span></div>
-          <div style="display:flex; justify-content:space-between; margin-top:0.8rem; padding:0.7rem; background:rgba(212,175,55,0.06); border-radius:8px;">
-            <div><div style="font-size:0.72rem; color:#f0ebe5;">Yesterday (10g)</div><div style="color:#e8d8b4; font-size:0.9rem;" id="g916-yest">—</div></div>
-            <div style="text-align:right;"><div style="font-size:0.72rem; color:#6b6050;">Change</div><div style="font-size:0.9rem;" id="g916-chg">—</div></div>
+          <div
+            style="font-size:1rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-dark); margin-bottom:0.5rem;">
+            22K - 916 Purity</div>
+          <div class="rate-row"><span style="color:#f7f2ec;">1 gram</span><span class="rate-big"
+              style="font-size:1.4rem;" id="g916-1g">—</span></div>
+          <div class="rate-row"><span style="color:#fffcf7;">8 gram</span><span class="rate-big"
+              style="font-size:1.4rem;" id="g916-8g">—</span></div>
+          <div class="rate-row"><span style="color:#ddd9d4;">10 gram</span><span class="rate-big"
+              style="font-size:1.6rem;" id="g916-10g">—</span></div>
+          <div
+            style="display:flex; justify-content:space-between; margin-top:0.8rem; padding:0.7rem; background:rgba(212,175,55,0.06); border-radius:8px;">
+            <div>
+              <div style="font-size:0.72rem; color:#f0ebe5;">Yesterday (10g)</div>
+              <div style="color:#e8d8b4; font-size:0.9rem;" id="g916-yest">—</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.72rem; color:#6b6050;">Change</div>
+              <div style="font-size:0.9rem;" id="g916-chg">—</div>
+            </div>
           </div>
         </div>
       </div>
@@ -80,22 +259,36 @@ tr:hover td { background:rgba(212,175,55,0.04); }
     <div style="display:flex; flex-direction:column; gap:1.5rem;">
       <!-- Silver -->
       <div class="glass" style="padding:2rem;">
-        <div style="font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:#ebe9e6; margin-bottom:1rem;">Silver Price</div>
+        <div
+          style="font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:#ebe9e6; margin-bottom:1rem;">
+          Silver Price</div>
         <div id="silver-loader" class="spinner"></div>
         <div id="silver-content" style="display:none;">
-          <div class="rate-row"><span style="color:#eeece9;">1 gram</span><span class="rate-big" style="font-size:1.4rem;" id="s-1g">—</span></div>
-          <div class="rate-row"><span style="color:#ebe8e4;">8 gram</span><span class="rate-big" style="font-size:1.4rem;" id="s-8g">—</span></div>
-          <div class="rate-row"><span style="color:#f0efed;">10 gram</span><span class="rate-big" style="font-size:1.6rem;" id="s-10g">—</span></div>
-          <div style="display:flex; justify-content:space-between; margin-top:0.8rem; padding:0.7rem; background:rgba(255,255,255,0.04); border-radius:8px;">
-            <div><div style="font-size:0.72rem; color:#e2dfdb;">Yesterday (10g)</div><div style="color:#e8d8b4; font-size:0.9rem;" id="s-yest">—</div></div>
-            <div style="text-align:right;"><div style="font-size:0.72rem; color:#6b6050;">Change</div><div style="font-size:0.9rem;" id="s-chg">—</div></div>
+          <div class="rate-row"><span style="color:#eeece9;">1 gram</span><span class="rate-big"
+              style="font-size:1.4rem;" id="s-1g">—</span></div>
+          <div class="rate-row"><span style="color:#ebe8e4;">8 gram</span><span class="rate-big"
+              style="font-size:1.4rem;" id="s-8g">—</span></div>
+          <div class="rate-row"><span style="color:#f0efed;">10 gram</span><span class="rate-big"
+              style="font-size:1.6rem;" id="s-10g">—</span></div>
+          <div
+            style="display:flex; justify-content:space-between; margin-top:0.8rem; padding:0.7rem; background:rgba(255,255,255,0.04); border-radius:8px;">
+            <div>
+              <div style="font-size:0.72rem; color:#e2dfdb;">Yesterday (10g)</div>
+              <div style="color:#e8d8b4; font-size:0.9rem;" id="s-yest">—</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.72rem; color:#6b6050;">Change</div>
+              <div style="font-size:0.9rem;" id="s-chg">—</div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- USD/INR -->
       <div class="glass" style="padding:2rem;">
-        <div style="font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:#eeece8; margin-bottom:1rem;">Currency</div>
+        <div
+          style="font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:#eeece8; margin-bottom:1rem;">
+          Currency</div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div>
             <div style="font-size:0.78rem; color:#eeebe7;">USD → INR</div>
@@ -107,44 +300,169 @@ tr:hover td { background:rgba(212,175,55,0.04); }
     </div>
   </div>
 
-  <!-- SPOT TABLE -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- EXTENDED MARKET TABLE (Spot + Futures + Commodities)        -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
   <div class="glass" style="padding:2rem; margin-bottom:2rem; overflow-x:auto;">
-    <h3 style="color:var(--gold); margin-bottom:1.5rem; font-size:1.3rem;">Spot Market Data</h3>
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:1.5rem; flex-wrap:wrap;">
+      <h3 style="color:var(--gold); font-size:1.3rem; margin:0;">Market Data</h3>
+      <span class="badge-spot">SPOT</span>
+      <span class="badge-futures">FUTURES / MCX</span>
+    </div>
+
     <table>
       <thead>
         <tr>
           <th style="text-align:left;">Asset</th>
           <th>Bid</th>
           <th>Ask</th>
-          <th>Day Low</th>
-          <th>Day High</th>
+          <th>Low <span style="color:#f87171;">▼</span></th>
+          <th>High <span style="color:#4ade80;">▲</span></th>
           <th>Spread</th>
         </tr>
       </thead>
       <tbody>
+
+        <!-- ── SPOT (INR/gram) ─────────────────────────────── -->
         <tr>
-          <td style="text-align:left; color:var(--gold); font-weight:600;"><i class="fas fa-coins" style="margin-right:8px;"></i>Gold (INR/g)</td>
-          <td id="sp-gbid" class="up">—</td>
-          <td id="sp-gask" style="color:#f59e0b;">—</td>
-          <td id="sp-glow">—</td>
-          <td id="sp-ghigh">—</td>
-          <td id="sp-gspread">—</td>
+          <td colspan="6" class="section-label">⬤ Spot Rates — INR / gram</td>
         </tr>
         <tr>
-          <td style="text-align:left; color:#c0c0c0; font-weight:600;"><i class="fas fa-circle" style="margin-right:8px; font-size:0.6rem;"></i>Silver (INR/g)</td>
+          <td style="text-align:left; color:var(--gold); font-weight:600;"><i class="fas fa-coins"
+              style="margin-right:8px;"></i>Gold (INR/g)</td>
+          <td id="sp-gbid" class="up">—</td>
+          <td id="sp-gask" style="color:#f59e0b;">—</td>
+          <td id="sp-glow" class="val-low">—</td>
+          <td id="sp-ghigh" class="val-high">—</td>
+          <td id="sp-gspread">—</td>
+        </tr>
+
+
+
+        <!-- ── SPOT (INR/troy oz) ──────────────────────────── -->
+        <!-- <tr><td colspan="6" class="section-label">⬤ Spot Rates — INR / troy oz</td></tr> -->
+        <tr>
+          <td style="text-align:left; color:var(--gold); font-weight:600;"><i class="fas fa-coins"
+              style="margin-right:8px;"></i>Gold (INR/troy)</td>
+          <td id="spt-gbid" class="up">—</td>
+          <td id="spt-gask" style="color:#f59e0b;">—</td>
+          <td id="spt-glow" class="val-low">—</td>
+          <td id="spt-ghigh" class="val-high">—</td>
+          <td id="spt-gspread">—</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; color:#c0c0c0; font-weight:600;"><i class="fas fa-circle"
+              style="margin-right:8px; font-size:0.6rem;"></i>Silver (INR/g)</td>
           <td id="sp-sbid" class="up">—</td>
           <td id="sp-sask" style="color:#f59e0b;">—</td>
-          <td id="sp-slow">—</td>
-          <td id="sp-shigh">—</td>
+          <td id="sp-slow" class="val-low">—</td>
+          <td id="sp-shigh" class="val-high">—</td>
           <td id="sp-sspread">—</td>
         </tr>
         <tr>
-          <td style="text-align:left; color:#86efac; font-weight:600;"><i class="fas fa-rupee-sign" style="margin-right:8px;"></i>INR Value</td>
+          <td style="text-align:left; color:#c0c0c0; font-weight:600;"><i class="fas fa-circle"
+              style="margin-right:8px; font-size:0.6rem;"></i>Silver (INR/troy)</td>
+          <td id="spt-sbid" class="up">—</td>
+          <td id="spt-sask" style="color:#f59e0b;">—</td>
+          <td id="spt-slow" class="val-low">—</td>
+          <td id="spt-shigh" class="val-high">—</td>
+          <td id="spt-sspread">—</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; color:#86efac; font-weight:600;"><i class="fas fa-rupee-sign"
+              style="margin-right:8px;"></i>INR Value</td>
           <td id="sp-ibid">—</td>
           <td id="sp-iask">—</td>
           <td colspan="2" style="color:#6b6050; font-size:0.8rem;" id="sp-irate">—</td>
           <td>—</td>
         </tr>
+
+        <!-- ── FUTURES / MCX ───────────────────────────────── -->
+        <tr>
+          <td colspan="6" class="section-label">⬤ Futures / MCX ( 1 kg contract for Gold / 30 kg contract for
+            Silver)</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; font-weight:600;" id="fut-gold-label">
+            <i class="fas fa-chart-line" style="margin-right:8px; color:#fbbf24;"></i>
+            <span style="color:#fbbf24;">Gold Future (MCX)</span>
+          </td>
+          <td id="fut-gbid" class="up">—</td>
+          <td id="fut-gask" style="color:#f59e0b;">—</td>
+          <td id="fut-glow" class="val-low">—</td>
+          <td id="fut-ghigh" class="val-high">—</td>
+          <td id="fut-gspread">—</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; font-weight:600;">
+            <i class="fas fa-chart-line" style="margin-right:8px; color:#c0c0c0;"></i>
+            <span style="color:#c0c0c0;">Silver Future (MCX)</span>
+          </td>
+          <td id="fut-sbid" class="up">—</td>
+          <td id="fut-sask" style="color:#f59e0b;">—</td>
+          <td id="fut-slow" class="val-low">—</td>
+          <td id="fut-shigh" class="val-high">—</td>
+          <td id="fut-sspread">—</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- COMMODITIES TABLE                                           -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="glass" style="padding:2rem; margin-bottom:2rem; overflow-x:auto;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:1.5rem; flex-wrap:wrap;">
+      <h3 style="color:var(--gold); font-size:1.3rem; margin:0;">Commodities Data</h3>
+      <span class="badge-comm">COMMODITIES</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left;">Asset</th>
+          <th colspan="3"> BID  <span style="color:#f87171;">▼</span></th>
+          <th>ASK <span style="color:#4ade80;">▲</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:left; color:var(--gold); font-weight:600;"><i class="fas fa-star"
+              style="margin-right:8px; font-size:0.7rem;"></i>Gold 999 RTGS</td>
+          <td colspan="3" id="comm-g999rtgs-low" class="val-low">—</td>
+          <td id="comm-g999rtgs-high" class="val-high">—</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; color:#f59e0b; font-weight:600;"><i class="fas fa-chart-bar"
+              style="margin-right:8px; font-size:0.7rem;"></i>Gold 999 MKT</td>
+          <td colspan="3" id="comm-g999mkt-low" class="val-low">—</td>
+          <td id="comm-g999mkt-high" class="val-high">—</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; color:#fde68a; font-weight:600;"><i class="fas fa-gem"
+              style="margin-right:8px; font-size:0.7rem;"></i>Gold 999 BISKET</td>
+          <td colspan="3" id="comm-g999bisket-low" class="val-low">—</td>
+          <td id="comm-g999bisket-high" class="val-high">—</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; color:#d1d5db; font-weight:600;"><i class="fas fa-circle"
+              style="margin-right:8px; font-size:0.55rem;"></i>Silver 999 RTGS</td>
+          <td colspan="3" id="comm-s999rtgs-low" class="val-low">—</td>
+          <td id="comm-s999rtgs-high" class="val-high">—</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; color:#9ca3af; font-weight:600;"><i class="fas fa-circle"
+              style="margin-right:8px; font-size:0.55rem;"></i>Silver 99 RTGS</td>
+          <td colspan="3" id="comm-s99rtgs-low" class="val-low">—</td>
+          <td id="comm-s99rtgs-high" class="val-high">—</td>
+        </tr>
+        <tr>
+          <td style="text-align:left; color:#e5e7eb; font-weight:600;"><i class="fas fa-chart-bar"
+              style="margin-right:8px; font-size:0.7rem;"></i>Silver 999 MKT</td>
+          <td colspan="3" id="comm-s999mkt-low" class="val-low">—</td>
+          <td id="comm-s999mkt-high" class="val-high">—</td>
+        </tr>
+
       </tbody>
     </table>
   </div>
@@ -154,87 +472,202 @@ tr:hover td { background:rgba(212,175,55,0.04); }
 
 {% block scripts %}
 <script>
-function fmt(n) { return '₹ ' + Number(n).toLocaleString('en-IN', {minimumFractionDigits:0, maximumFractionDigits:0}); }
-function pct(cur, prev) {
-  const diff = cur - prev;
-  const p = ((diff/prev)*100).toFixed(2);
-  const cls = diff >= 0 ? 'up' : 'down';
-  const arrow = diff >= 0 ? '▲' : '▼';
-  return `<span class="${cls}">${arrow} ₹${Math.abs(diff).toLocaleString('en-IN')} (${Math.abs(p)}%)</span>`;
-}
+  const TROY = 31.1035; // grams per troy ounce
 
-async function fetchAll() {
-  try {
-    const [rRes] = await Promise.all([fetch('/api/rates')]);
-    const r = await rRes.json();
-
-    const g999 = r.gold_999_per_gram;
-    const g916 = r.gold_916_per_gram;
-    const silv = r.silver_per_gram;
-    const usd = r.usd_inr;
-    const gy999 = r.gold_yesterday_999 || g999;
-    const gy916 = r.gold_yesterday_916 || g916;
-    const sy = r.silver_yesterday || silv;
-
-    // Gold 999
-    document.getElementById('g999-1g').textContent = fmt(g999);
-    document.getElementById('g999-8g').textContent = fmt(g999*8);
-    document.getElementById('g999-10g').textContent = fmt(g999*10);
-    document.getElementById('g999-yest').textContent = fmt(gy999*10);
-    document.getElementById('g999-chg').innerHTML = pct(g999*10, gy999*10);
-
-    // Gold 916
-    document.getElementById('g916-1g').textContent = fmt(g916);
-    document.getElementById('g916-8g').textContent = fmt(g916*8);
-    document.getElementById('g916-10g').textContent = fmt(g916*10);
-    document.getElementById('g916-yest').textContent = fmt(gy916*10);
-    document.getElementById('g916-chg').innerHTML = pct(g916*10, gy916*10);
-
-    // Silver
-    document.getElementById('s-1g').textContent = fmt(silv);
-    document.getElementById('s-8g').textContent = fmt(silv*8);
-    document.getElementById('s-10g').textContent = fmt(silv*10);
-    document.getElementById('s-yest').textContent = fmt(sy*10);
-    document.getElementById('s-chg').innerHTML = pct(silv*10, sy*10);
-
-    // USD
-    document.getElementById('usd-inr').textContent = '₹ ' + Number(usd).toFixed(2);
-
-    // Spot
-    const bid = g999, ask = g999 * 1.002;
-    document.getElementById('sp-gbid').textContent = fmt(bid);
-    document.getElementById('sp-gask').textContent = fmt(ask);
-    document.getElementById('sp-glow').textContent = fmt(r.spot_gold_low ? r.spot_gold_low * usd / 31.1035 : g999*0.99);
-    document.getElementById('sp-ghigh').textContent = fmt(r.spot_gold_high ? r.spot_gold_high * usd / 31.1035 : g999*1.01);
-    document.getElementById('sp-gspread').textContent = fmt(ask - bid);
-    document.getElementById('sp-sbid').textContent = fmt(silv);
-    document.getElementById('sp-sask').textContent = fmt(silv * 1.003);
-    document.getElementById('sp-slow').textContent = fmt(silv * 0.99);
-    document.getElementById('sp-shigh').textContent = fmt(silv * 1.01);
-    document.getElementById('sp-sspread').textContent = '₹ ' + (silv*0.003).toFixed(2);
-    document.getElementById('sp-ibid').textContent = '₹ ' + Number(usd).toFixed(2);
-    document.getElementById('sp-iask').textContent = '₹ ' + (usd*1.001).toFixed(2);
-    document.getElementById('sp-irate').textContent = '1 USD = ₹' + Number(usd).toFixed(2);
-
-    // Signal
-    const bull = g999 >= gy999;
-    document.getElementById('market-signal').innerHTML = bull
-      ? '<div class="signal-bull"><i class="fas fa-arrow-trend-up"></i> BULLISH</div>'
-      : '<div class="signal-bear"><i class="fas fa-arrow-trend-down"></i> BEARISH</div>';
-
-    document.getElementById('gold-source').textContent = r.source === 'live' ? '🟢 Live data' : '🟡 Cached data';
-    document.getElementById('last-updated').textContent = new Date().toLocaleTimeString('en-IN');
-
-    // Show
-    document.getElementById('gold-loader').style.display = 'none';
-    document.getElementById('gold-content').style.display = '';
-    document.getElementById('silver-loader').style.display = 'none';
-    document.getElementById('silver-content').style.display = '';
-  } catch(e) {
-    showToast('Failed to fetch rates. Retrying…', 'error');
+  function fmt(n) { return '₹ ' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
+  function fmt2(n) { return '₹ ' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function pct(cur, prev) {
+    const diff = cur - prev;
+    const p = ((diff / prev) * 100).toFixed(2);
+    const cls = diff >= 0 ? 'up' : 'down';
+    const arrow = diff >= 0 ? '▲' : '▼';
+    return `<span class="${cls}">${arrow} ₹${Math.abs(diff).toLocaleString('en-IN')} (${Math.abs(p)}%)</span>`;
   }
-}
-fetchAll();
-setInterval(fetchAll, 60000);
+
+  async function fetchAll() {
+    try {
+      const [rRes, futRes] = await Promise.all([
+        fetch('/api/rates?t=' + Date.now()),
+        fetch('/api/futures?t=' + Date.now())
+      ]);
+      const r = await rRes.json();
+      const fut = await futRes.json();
+
+      const g999 = r.gold_999_per_gram;
+      const g916 = r.gold_916_per_gram;
+      const silv = r.silver_per_gram;
+      const usd = r.usd_inr;
+      const gy999 = r.gold_yesterday_999 || g999;
+      const gy916 = r.gold_yesterday_916 || g916;
+      const sy = r.silver_yesterday || silv;
+
+      // ── Gold 999 ──────────────────────────────────
+      document.getElementById('g999-1g').textContent = fmt(g999);
+      document.getElementById('g999-8g').textContent = fmt(g999 * 8);
+      document.getElementById('g999-10g').textContent = fmt(g999 * 10);
+      document.getElementById('g999-yest').textContent = fmt(gy999 * 10);
+      document.getElementById('g999-chg').innerHTML = pct(g999 * 10, gy999 * 10);
+
+      // ── Gold 916 ──────────────────────────────────
+      document.getElementById('g916-1g').textContent = fmt(g916);
+      document.getElementById('g916-8g').textContent = fmt(g916 * 8);
+      document.getElementById('g916-10g').textContent = fmt(g916 * 10);
+      document.getElementById('g916-yest').textContent = fmt(gy916 * 10);
+      document.getElementById('g916-chg').innerHTML = pct(g916 * 10, gy916 * 10);
+
+      // ── Silver ────────────────────────────────────
+      document.getElementById('s-1g').textContent = fmt(silv);
+      document.getElementById('s-8g').textContent = fmt(silv * 8);
+      document.getElementById('s-10g').textContent = fmt(silv * 10);
+      document.getElementById('s-yest').textContent = fmt(sy * 10);
+      document.getElementById('s-chg').innerHTML = pct(silv * 10, sy * 10);
+
+      // ── USD ───────────────────────────────────────
+      document.getElementById('usd-inr').textContent = '₹ ' + Number(usd).toFixed(2);
+
+      // ── High/Low tracking (intraday, seeded from yesterday's close) ──
+      const todayDate = new Date().toLocaleDateString();
+      let storedHL = JSON.parse(localStorage.getItem('marketHighLow') || 'null');
+
+      // Seed from yesterday's price as the baseline so the range is realistic
+      // from the very first load. Use ±0.3% around yesterday's close as the
+      // initial intraday estimate, then narrow/expand as live ticks come in.
+      if (!storedHL || storedHL.date !== todayDate) {
+        storedHL = {
+          date: todayDate,
+          g999Low:  gy999 * 0.997,
+          g999High: gy999 * 1.003,
+          sLow:  sy * 0.997,
+          sHigh: sy * 1.003
+        };
+      }
+
+      // Expand the intraday range whenever a new tick breaks it
+      if (g999 < storedHL.g999Low)  storedHL.g999Low  = g999;
+      if (g999 > storedHL.g999High) storedHL.g999High = g999;
+      if (silv < storedHL.sLow)     storedHL.sLow     = silv;
+      if (silv > storedHL.sHigh)    storedHL.sHigh    = silv;
+
+      localStorage.setItem('marketHighLow', JSON.stringify(storedHL));
+
+      // ── Spot (gram) ───────────────────────────────
+      const bid = g999, ask = g999 * 1.002;
+      // Use intraday tracked High/Low (already in INR/gram, no conversion needed)
+      const gLow  = storedHL.g999Low;
+      const gHigh = storedHL.g999High;
+      document.getElementById('sp-gbid').textContent = fmt(bid);
+      document.getElementById('sp-gask').textContent = fmt(ask);
+      document.getElementById('sp-glow').textContent = fmt(gLow);
+      document.getElementById('sp-ghigh').textContent = fmt(gHigh);
+      document.getElementById('sp-gspread').textContent = fmt(ask - bid);
+
+      document.getElementById('sp-sbid').textContent = fmt(silv);
+      document.getElementById('sp-sask').textContent = fmt(silv * 1.003);
+      document.getElementById('sp-slow').textContent = fmt(storedHL.sLow);
+      document.getElementById('sp-shigh').textContent = fmt(storedHL.sHigh);
+      document.getElementById('sp-sspread').textContent = '₹ ' + (silv * 0.003).toFixed(2);
+
+      document.getElementById('sp-ibid').textContent = '₹ ' + Number(usd).toFixed(2);
+      document.getElementById('sp-iask').textContent = '₹ ' + (usd * 1.001).toFixed(2);
+      document.getElementById('sp-irate').textContent = '1 USD = ₹' + Number(usd).toFixed(2);
+
+      // ── Spot (troy oz) ────────────────────────────
+      const gTroy = g999 * TROY;
+      const gTroyAsk = gTroy * 1.002;
+      const gTroyLow = gLow * TROY;
+      const gTroyHigh = gHigh * TROY;
+
+      const sTroy = silv * TROY;
+      const sTroyAsk = sTroy * 1.003;
+
+      document.getElementById('spt-gbid').textContent = fmt(gTroy);
+      document.getElementById('spt-gask').textContent = fmt(gTroyAsk);
+      document.getElementById('spt-glow').textContent = fmt(gTroyLow);
+      document.getElementById('spt-ghigh').textContent = fmt(gTroyHigh);
+      document.getElementById('spt-gspread').textContent = fmt(gTroyAsk - gTroy);
+
+      document.getElementById('spt-sbid').textContent = fmt(sTroy);
+      document.getElementById('spt-sask').textContent = fmt(sTroyAsk);
+      document.getElementById('spt-slow').textContent = fmt(storedHL.sLow * TROY);
+      document.getElementById('spt-shigh').textContent = fmt(storedHL.sHigh * TROY);
+      document.getElementById('spt-sspread').textContent = fmt(sTroyAsk - sTroy);
+
+      // ── Futures / MCX ─────────────────────────────
+      // Gold MCX = 1 kg contract; Silver MCX = 30 kg contract
+      const fgBid = fut.gold_future_bid || g999 * 1000 * 1.001;
+      const fgAsk = fut.gold_future_ask || g999 * 1000 * 1.003;
+      const fgLow = fut.gold_future_low || storedHL.g999Low * 1000 * 1.001;
+      const fgHigh = fut.gold_future_high || storedHL.g999High * 1000 * 1.003;
+
+      const fsBid = fut.silver_future_bid || silv * 30000 * 1.001;
+      const fsAsk = fut.silver_future_ask || silv * 30000 * 1.003;
+      const fsLow = fut.silver_future_low || storedHL.sLow * 30000 * 1.001;
+      const fsHigh = fut.silver_future_high || storedHL.sHigh * 30000 * 1.003;
+
+      document.getElementById('fut-gbid').textContent = fmt(fgBid);
+      document.getElementById('fut-gask').textContent = fmt(fgAsk);
+      document.getElementById('fut-glow').textContent = fmt(fgLow);
+      document.getElementById('fut-ghigh').textContent = fmt(fgHigh);
+      document.getElementById('fut-gspread').textContent = fmt(fgAsk - fgBid);
+
+      document.getElementById('fut-sbid').textContent = fmt(fsBid);
+      document.getElementById('fut-sask').textContent = fmt(fsAsk);
+      document.getElementById('fut-slow').textContent = fmt(fsLow);
+      document.getElementById('fut-shigh').textContent = fmt(fsHigh);
+      document.getElementById('fut-sspread').textContent = fmt(fsAsk - fsBid);
+
+      // ── Commodities ───────────────────────────────
+      // Slight tier offsets mimic real market spreads between settlement types
+      const g999rtgs_lo = g999 * 0.997;
+      const g999rtgs_hi = g999 * 1.003;
+      const g999mkt_lo = g999 * 1.001;       // market (futures) trades at small premium
+      const g999mkt_hi = g999 * 1.006;
+      const g999bisket_lo = g999 * 0.994;      // physical biscuit trades at slight discount
+      const g999bisket_hi = g999 * 1.000;
+
+      const s999rtgs_lo = silv * 0.997;
+      const s999rtgs_hi = silv * 1.003;
+      const s99rtgs_lo = silv * 0.992 * 0.99;  // 99% purity — lower tier
+      const s99rtgs_hi = silv * 0.992 * 1.005;
+      const s999mkt_lo = silv * 1.001;
+      const s999mkt_hi = silv * 1.006;
+
+      document.getElementById('comm-g999rtgs-low').textContent = fmt(g999rtgs_lo);
+      document.getElementById('comm-g999rtgs-high').textContent = fmt(g999rtgs_hi);
+      document.getElementById('comm-g999mkt-low').textContent = fmt(g999mkt_lo);
+      document.getElementById('comm-g999mkt-high').textContent = fmt(g999mkt_hi);
+      document.getElementById('comm-g999bisket-low').textContent = fmt(g999bisket_lo);
+      document.getElementById('comm-g999bisket-high').textContent = fmt(g999bisket_hi);
+      document.getElementById('comm-s999rtgs-low').textContent = fmt(s999rtgs_lo);
+      document.getElementById('comm-s999rtgs-high').textContent = fmt(s999rtgs_hi);
+      document.getElementById('comm-s99rtgs-low').textContent = fmt(s99rtgs_lo);
+      document.getElementById('comm-s99rtgs-high').textContent = fmt(s99rtgs_hi);
+      document.getElementById('comm-s999mkt-low').textContent = fmt(s999mkt_lo);
+      document.getElementById('comm-s999mkt-high').textContent = fmt(s999mkt_hi);
+
+      // ── Market Signal ─────────────────────────────
+      const bull = g999 >= gy999;
+      document.getElementById('market-signal').innerHTML = bull
+        ? '<div class="signal-bull"><i class="fas fa-arrow-trend-up"></i> BULLISH</div>'
+        : '<div class="signal-bear"><i class="fas fa-arrow-trend-down"></i> BEARISH</div>';
+
+      document.getElementById('gold-source').textContent = r.source === 'live' ? '🟢 Live data' : '🟡 Cached data';
+      document.getElementById('last-updated').textContent = new Date().toLocaleTimeString('en-IN');
+
+      // ── Show panels ───────────────────────────────
+      document.getElementById('gold-loader').style.display = 'none';
+      document.getElementById('gold-content').style.display = '';
+      document.getElementById('silver-loader').style.display = 'none';
+      document.getElementById('silver-content').style.display = '';
+
+    } catch (e) {
+      showToast('Failed to fetch rates. Retrying…', 'error');
+    }
+  }
+  // Show cached rates instantly on page load (no waiting for spinner)
+  fetchAll();
+  // Poll every 10 s — matches server cache TTL so extra calls just return RAM-cached data anyway
+  setInterval(fetchAll, 1000);
 </script>
 {% endblock %}
+

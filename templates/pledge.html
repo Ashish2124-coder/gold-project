@@ -3,14 +3,77 @@
 
 {% block extra_style %}
 <style>
-.input-field { width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.2); border-radius:10px; color:#e8d8b4; padding:0.7rem 1rem; font-size:0.9rem; font-family:'Poppins',sans-serif; outline:none; transition:border 0.2s; }
-.input-field:focus { border-color:var(--gold); }
-.input-label { font-size:0.78rem; letter-spacing:1px; text-transform:uppercase; color:#6b6050; margin-bottom:0.4rem; display:block; }
-.calc-btn { width:100%; background:var(--gold); color:#060402; border:none; padding:0.85rem; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; transition:0.2s; margin-top:1rem; font-family:'Poppins',sans-serif; }
-.calc-btn:hover { background:var(--gold-light); transform:translateY(-1px); }
-.info-step { display:flex; gap:1rem; padding:1.2rem 0; border-bottom:1px solid rgba(212,175,55,0.08); }
-.info-step:last-child { border:none; }
-.step-num { width:36px; height:36px; border-radius:50%; background:rgba(212,175,55,0.15); border:1px solid rgba(212,175,55,0.3); display:flex; align-items:center; justify-content:center; color:var(--gold); font-weight:700; font-size:0.9rem; flex-shrink:0; }
+  .input-field {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    color: #e8d8b4;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border 0.2s;
+  }
+
+  .input-field:focus {
+    border-color: var(--gold);
+  }
+
+  .input-label {
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #6b6050;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  .calc-btn {
+    width: 100%;
+    background: var(--gold);
+    color: #060402;
+    border: none;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 1rem;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .calc-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .info-step {
+    display: flex;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+  }
+
+  .info-step:last-child {
+    border: none;
+  }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
 </style>
 {% endblock %}
 
@@ -23,7 +86,8 @@
 
     <!-- LOAN CALCULATOR -->
     <div class="glass" style="padding:2rem; border-radius:16px;">
-      <h3 style="color:var(--gold); margin-bottom:1.5rem; font-size:1.3rem;"><i class="fas fa-calculator" style="margin-right:8px;"></i>Loan Calculator</h3>
+      <h3 style="color:var(--gold); margin-bottom:1.5rem; font-size:1.3rem;"><i class="fas fa-calculator"
+          style="margin-right:8px;"></i>Loan Calculator</h3>
 
       <label class="input-label">Gold Weight (grams)</label>
       <input type="number" class="input-field" id="loan-weight" placeholder="e.g. 50" min="0">
@@ -45,24 +109,34 @@
 
       <div id="loan-result" style="display:none; margin-top:1.5rem;">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
-          <div style="background:rgba(212,175,55,0.07); border:1px solid rgba(212,175,55,0.2); border-radius:10px; padding:1rem;">
-            <div style="font-size:0.72rem; color:#6b6050; letter-spacing:1px; text-transform:uppercase;">Gold Value</div>
-            <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold);" id="lr-goldval">—</div>
+          <div
+            style="background:rgba(212,175,55,0.07); border:1px solid rgba(212,175,55,0.2); border-radius:10px; padding:1rem;">
+            <div style="font-size:0.72rem; color:#6b6050; letter-spacing:1px; text-transform:uppercase;">Gold Value
+            </div>
+            <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold);" id="lr-goldval">—
+            </div>
           </div>
-          <div style="background:rgba(74,222,128,0.07); border:1px solid rgba(74,222,128,0.2); border-radius:10px; padding:1rem;">
-            <div style="font-size:0.72rem; color:#6b6050; letter-spacing:1px; text-transform:uppercase;">Loan Eligible (75%)</div>
+          <div
+            style="background:rgba(74,222,128,0.07); border:1px solid rgba(74,222,128,0.2); border-radius:10px; padding:1rem;">
+            <div style="font-size:0.72rem; color:#6b6050; letter-spacing:1px; text-transform:uppercase;">Loan Eligible
+              (75%)</div>
             <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:#4ade80;" id="lr-loan">—</div>
           </div>
-          <div style="background:rgba(248,113,113,0.07); border:1px solid rgba(248,113,113,0.2); border-radius:10px; padding:1rem;">
-            <div style="font-size:0.72rem; color:#6b6050; letter-spacing:1px; text-transform:uppercase;">Total Interest</div>
+          <div
+            style="background:rgba(248,113,113,0.07); border:1px solid rgba(248,113,113,0.2); border-radius:10px; padding:1rem;">
+            <div style="font-size:0.72rem; color:#6b6050; letter-spacing:1px; text-transform:uppercase;">Total Interest
+            </div>
             <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:#f87171;" id="lr-interest">—</div>
           </div>
-          <div style="background:rgba(251,191,36,0.07); border:1px solid rgba(251,191,36,0.2); border-radius:10px; padding:1rem;">
-            <div style="font-size:0.72rem; color:#6b6050; letter-spacing:1px; text-transform:uppercase;">Total Repayment</div>
+          <div
+            style="background:rgba(251,191,36,0.07); border:1px solid rgba(251,191,36,0.2); border-radius:10px; padding:1rem;">
+            <div style="font-size:0.72rem; color:#6b6050; letter-spacing:1px; text-transform:uppercase;">Total Repayment
+            </div>
             <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:#fbbf24;" id="lr-total">—</div>
           </div>
         </div>
-        <div style="margin-top:1rem; padding:1rem; background:rgba(212,175,55,0.05); border-radius:8px; font-size:0.82rem; color:#6b6050;">
+        <div
+          style="margin-top:1rem; padding:1rem; background:rgba(212,175,55,0.05); border-radius:8px; font-size:0.82rem; color:#6b6050;">
           <i class="fas fa-info-circle" style="color:var(--gold-dark); margin-right:6px;"></i>
           Monthly instalment: <span id="lr-emi" style="color:#e8d8b4; font-weight:600;">—</span>
         </div>
@@ -75,35 +149,71 @@
         <h3 style="color:var(--gold); margin-bottom:1.2rem; font-size:1.2rem;">How Gold Pledge Works</h3>
         <div class="info-step">
           <div class="step-num">1</div>
-          <div><div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Bring Your Gold</div><div style="color:#6b6050; font-size:0.85rem;">Visit our showroom with your gold jewelry, coins, or bars.</div></div>
+          <div>
+            <div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Bring Your Gold</div>
+            <div style="color:#6b6050; font-size:0.85rem;">Visit our showroom with your gold jewelry, coins, or bars.
+            </div>
+          </div>
         </div>
         <div class="info-step">
           <div class="step-num">2</div>
-          <div><div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Purity Assessment</div><div style="color:#6b6050; font-size:0.85rem;">Our certified technicians test purity using XRF analysis.</div></div>
+          <div>
+            <div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Purity Assessment</div>
+            <div style="color:#6b6050; font-size:0.85rem;">Our certified technicians test purity using XRF analysis.
+            </div>
+          </div>
         </div>
         <div class="info-step">
           <div class="step-num">3</div>
-          <div><div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Instant Valuation</div><div style="color:#6b6050; font-size:0.85rem;">We offer up to 75% of gold market value as loan.</div></div>
+          <div>
+            <div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Instant Valuation</div>
+            <div style="color:#6b6050; font-size:0.85rem;">We offer up to 75% of gold market value as loan.</div>
+          </div>
         </div>
         <div class="info-step">
           <div class="step-num">4</div>
-          <div><div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Disbursal</div><div style="color:#6b6050; font-size:0.85rem;">Funds transferred to your bank account within 30 minutes.</div></div>
+          <div>
+            <div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Disbursal</div>
+            <div style="color:#6b6050; font-size:0.85rem;">Funds transferred to your bank account within 30 minutes.
+            </div>
+          </div>
         </div>
         <div class="info-step">
           <div class="step-num">5</div>
-          <div><div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Repay & Reclaim</div><div style="color:#6b6050; font-size:0.85rem;">Repay loan + interest to get your gold back safely.</div></div>
+          <div>
+            <div style="color:#e8d8b4; font-weight:500; margin-bottom:0.2rem;">Repay & Reclaim</div>
+            <div style="color:#6b6050; font-size:0.85rem;">Repay loan + interest to get your gold back safely.</div>
+          </div>
         </div>
       </div>
 
       <div class="glass" style="padding:2rem; border-radius:16px;">
         <h3 style="color:var(--gold); margin-bottom:1rem; font-size:1.2rem;">Key Terms</h3>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; font-size:0.85rem;">
-          <div><div style="color:#6b6050; font-size:0.75rem;">Loan-to-Value</div><div style="color:#e8d8b4; font-weight:600;">Up to 75%</div></div>
-          <div><div style="color:#6b6050; font-size:0.75rem;">Interest Rate</div><div style="color:#e8d8b4; font-weight:600;">From 9% p.a.</div></div>
-          <div><div style="color:#6b6050; font-size:0.75rem;">Tenure</div><div style="color:#e8d8b4; font-weight:600;">1–60 months</div></div>
-          <div><div style="color:#6b6050; font-size:0.75rem;">Processing Fee</div><div style="color:#e8d8b4; font-weight:600;">0.5% of loan</div></div>
-          <div><div style="color:#6b6050; font-size:0.75rem;">Min Gold Weight</div><div style="color:#e8d8b4; font-weight:600;">5 grams</div></div>
-          <div><div style="color:#6b6050; font-size:0.75rem;">Storage</div><div style="color:#e8d8b4; font-weight:600;">Secure vault</div></div>
+          <div>
+            <div style="color:#6b6050; font-size:0.75rem;">Loan-to-Value</div>
+            <div style="color:#e8d8b4; font-weight:600;">Up to 75%</div>
+          </div>
+          <div>
+            <div style="color:#6b6050; font-size:0.75rem;">Interest Rate</div>
+            <div style="color:#e8d8b4; font-weight:600;">From 9% p.a.</div>
+          </div>
+          <div>
+            <div style="color:#6b6050; font-size:0.75rem;">Tenure</div>
+            <div style="color:#e8d8b4; font-weight:600;">1–60 months</div>
+          </div>
+          <div>
+            <div style="color:#6b6050; font-size:0.75rem;">Processing Fee</div>
+            <div style="color:#e8d8b4; font-weight:600;">0.5% of loan</div>
+          </div>
+          <div>
+            <div style="color:#6b6050; font-size:0.75rem;">Min Gold Weight</div>
+            <div style="color:#e8d8b4; font-weight:600;">5 grams</div>
+          </div>
+          <div>
+            <div style="color:#6b6050; font-size:0.75rem;">Storage</div>
+            <div style="color:#e8d8b4; font-weight:600;">Secure vault</div>
+          </div>
         </div>
       </div>
     </div>
@@ -113,34 +223,34 @@
 
 {% block scripts %}
 <script>
-let goldRate = 7245;
-async function loadRate() {
-  try {
-    const r = await fetch('/api/rates').then(r=>r.json());
-    goldRate = r.gold_999_per_gram;
-  } catch(e) {}
-}
-loadRate();
+  let goldRate = 7245;
+  async function loadRate() {
+    try {
+      const r = await fetch('/api/rates?t=' + Date.now()).then(r => r.json());
+      goldRate = r.gold_999_per_gram;
+    } catch (e) { }
+  }
+  loadRate();
 
-function calcLoan() {
-  const w = parseFloat(document.getElementById('loan-weight').value);
-  const purity = parseFloat(document.getElementById('loan-purity').value);
-  const months = parseFloat(document.getElementById('loan-duration').value);
-  const rate = parseFloat(document.getElementById('loan-rate').value);
-  if (!w || !months || !rate) return showToast('Fill all fields', 'error');
-  const goldVal = w * goldRate * purity;
-  const loan = goldVal * 0.75;
-  const interest = loan * (rate / 100) * (months / 12);
-  const total = loan + interest;
-  const emi = total / months;
-  const fmt = n => '₹ ' + Math.round(n).toLocaleString('en-IN');
-  document.getElementById('lr-goldval').textContent = fmt(goldVal);
-  document.getElementById('lr-loan').textContent = fmt(loan);
-  document.getElementById('lr-interest').textContent = fmt(interest);
-  document.getElementById('lr-total').textContent = fmt(total);
-  document.getElementById('lr-emi').textContent = fmt(emi) + '/month';
-  document.getElementById('loan-result').style.display = '';
-  showToast('Loan estimate ready!');
-}
+  function calcLoan() {
+    const w = parseFloat(document.getElementById('loan-weight').value);
+    const purity = parseFloat(document.getElementById('loan-purity').value);
+    const months = parseFloat(document.getElementById('loan-duration').value);
+    const rate = parseFloat(document.getElementById('loan-rate').value);
+    if (!w || !months || !rate) return showToast('Fill all fields', 'error');
+    const goldVal = w * goldRate * purity;
+    const loan = goldVal * 0.75;
+    const interest = loan * (rate / 100) * (months / 12);
+    const total = loan + interest;
+    const emi = total / months;
+    const fmt = n => '₹ ' + Math.round(n).toLocaleString('en-IN');
+    document.getElementById('lr-goldval').textContent = fmt(goldVal);
+    document.getElementById('lr-loan').textContent = fmt(loan);
+    document.getElementById('lr-interest').textContent = fmt(interest);
+    document.getElementById('lr-total').textContent = fmt(total);
+    document.getElementById('lr-emi').textContent = fmt(emi) + '/month';
+    document.getElementById('loan-result').style.display = '';
+    showToast('Loan estimate ready!');
+  }
 </script>
 {% endblock %}

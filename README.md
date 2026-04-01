@@ -1,45 +1,55 @@
-# ⚜ Geetha Gold — Jewelry Showroom Dashboard
+⚜ Geetha Gold - Jewelry Showroom Dashboard
 
 A production-ready, multi-page luxury bullion trading web application built with Flask + Tailwind CSS.
 
-## 🚀 Quick Start
 
-```bash
-# 1. Navigate to project folder
+Quick Start
+
+1. Navigate to project folder
 cd geetha_gold
 
-# 2. Install dependencies
+2. Install dependencies
 pip install -r requirements.txt
+or
+pip install flask 
+pip install requests
+pip install pymongo
+pip install python-dotenv
 
-# 3. Run the app
+
+You’ll see:
+(venv) C:\your-project>
+
+-- (Optional but recommended later)
+pip install python-dotenv
+
+3. Run the app
 python app.py
 
-# 4. Open in browser
-http://localhost:5000
+4. Open in browser
+http://localhost:8080
+
+Note ash: 
+5. Create virtual environment
+python -m venv venv
+
+6. Activate it
+venv\Scripts\activate
+
+7. run app.py
 ```
 
-## 🔐 Login Credentials
+python -m pip install "pymongo[srv]==3.12"
+
+Login Credentials
 
 | Role  | Username | Password  |
 |-------|----------|-----------|
 | Admin | admin    | admin123  |
 | User  | user     | user123   |
 
-## 📄 Pages
 
-| URL        | Description                        |
-|------------|------------------------------------|
-| /          | Home — Hero, live rates, products  |
-| /live      | Live Rates — Auto-refresh board    |
-| /products  | Product catalog with filter        |
-| /tools     | Gold calc, purity converter, P&L   |
-| /pledge    | Gold loan calculator               |
-| /about     | About us + bank details            |
-| /contact   | Contact + Google Map               |
-| /login     | Secure login                       |
-| /admin     | Admin dashboard (admin only)       |
-
-## 🔌 API Endpoints
+API Endpoints
 
 | Route            | Method | Description                    |
 |------------------|--------|--------------------------------|
@@ -47,9 +57,8 @@ http://localhost:5000
 | /api/currency    | GET    | USD → INR exchange rate        |
 | /api/update      | POST   | Admin: update fallback rates   |
 
-## 📁 Project Structure
+Project Structure
 
-```
 geetha_gold/
 ├── app.py                 # Flask application
 ├── requirements.txt       
@@ -70,15 +79,5 @@ geetha_gold/
 │   └── admin.html         # Admin dashboard
 └── static/
     └── images/            # Upload product images here
-```
 
-## ✨ Features
-
-- **Real-time rates** — Auto-refresh every 10 seconds (GoldAPI + fallback JSON)
-- **Live/Fallback** — Graceful degradation if API unavailable
-- **Admin panel** — Add/delete products, update fallback rates
-- **Financial tools** — Gold calculator, purity converter, P&L calculator
-- **Pledge system** — Gold loan calculator with EMI breakdown
-- **Luxury UI** — Glassmorphism, gold glow effects, Playfair Display typography
-- **Role-based auth** — Admin and User roles via Flask sessions
-- **Fully responsive** — Mobile + desktop
+"# gold-project" 
